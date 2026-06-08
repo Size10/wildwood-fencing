@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wildwood Fencing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500&family=Source+Sans+3:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #173404;
+      --green-mid: #3B6D11;
+      --green-soft: #639922;
+      --green-light: #C0DD97;
+      --green-pale: #EAF3DE;
+      --amber: #BA7517;
+      --text: #1a1a18;
+      --text-muted: #5a5a56;
+      --border: rgba(0,0,0,0.1);
+      --bg: #ffffff;
+      --bg-soft: #f7f7f4;
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 38px; height: 38px;
+      background: var(--green-mid);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon i { color: var(--green-light); font-size: 20px; }
+    .nav-logo-name {
+      font-family: 'Lora', serif;
+      font-size: 17px;
+      color: var(--green-dark);
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--green-mid); }
+    .btn-nav {
+      background: var(--green-mid);
+      color: var(--green-light);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .btn-nav:hover { background: var(--green-dark); }
+
+    /* HERO */
+    .hero {
+      background: var(--green-pale);
+      padding: 60px 40px 52px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-text { flex: 1; max-width: 520px; }
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--green-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: 'Lora', serif;
+      font-size: 36px;
+      line-height: 1.25;
+      color: var(--green-dark);
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--green-mid);
+      line-height: 1.65;
+      margin-bottom: 26px;
+      max-width: 420px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--green-mid);
+      color: var(--green-light);
+      padding: 11px 22px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--green-mid);
+      padding: 11px 22px;
+      border-radius: 8px;
+      border: 1.5px solid var(--green-mid);
+      font-size: 15px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-outline:hover { background: var(--green-mid); color: var(--green-light); }
+    .hero-img {
+      width: 280px;
+      height: 200px;
+      background: var(--green-light);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hero-img i { font-size: 72px; color: var(--green-mid); opacity: 0.4; }
+
+    /* TRUST BAR */
+    .trust-bar {
+      display: flex;
+      border-top: 0.5px solid var(--border);
+      border-bottom: 0.5px solid var(--border);
+      background: var(--bg);
+    }
+    .trust-item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-right: 0.5px solid var(--border);
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-item i { font-size: 22px; color: var(--green-mid); flex-shrink: 0; }
+    .trust-label { font-size: 13px; font-weight: 500; color: var(--text); }
+    .trust-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+    /* SERVICES */
+    .section { padding: 52px 40px; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--green-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-family: 'Lora', serif;
+      font-size: 26px;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .service-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .service-card:hover {
+      border-color: var(--green-soft);
+      box-shadow: 0 2px 12px rgba(59,109,17,0.08);
+    }
+    .service-icon {
+      width: 40px; height: 40px;
+      background: var(--green-pale);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .service-icon i { font-size: 20px; color: var(--green-mid); }
+    .service-name { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 5px; }
+    .service-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    /* GALLERY */
+    .gallery-section { background: var(--bg-soft); padding: 52px 40px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .gallery-tile {
+      background: var(--green-light);
+      border-radius: 10px;
+      height: 120px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gallery-tile i { font-size: 32px; color: var(--green-mid); opacity: 0.35; }
+    .gallery-tile.tall { height: 148px; }
+
+    /* REVIEWS */
+    .review-section { padding: 52px 40px; background: var(--bg); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .review-card {
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .stars { color: var(--amber); font-size: 14px; margin-bottom: 8px; }
+    .review-text { font-size: 14px; color: var(--text); line-height: 1.65; margin-bottom: 12px; }
+    .reviewer { font-size: 12px; color: var(--text-muted); }
+
+    /* CTA */
+    .cta-section {
+      background: var(--green-pale);
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-family: 'Lora', serif;
+      font-size: 28px;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+    .cta-sub { font-size: 15px; color: var(--green-mid); margin-bottom: 26px; }
+    .cta-form {
+      display: flex;
+      gap: 10px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .cta-form input {
+      flex: 1;
+      padding: 11px 16px;
+      border: 0.5px solid var(--green-soft);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 14px;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+    }
+    .cta-form input:focus { border-color: var(--green-mid); }
+
+    /* FOOTER */
+    footer {
+      background: var(--green-dark);
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      color: var(--green-light);
+    }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; color: var(--green-soft); text-decoration: none; }
+    .footer-links a:hover { color: var(--green-light); }
+    .footer-copy { font-size: 11px; color: var(--green-soft); }
+
+    @media (max-width: 680px) {
+      nav { padding: 12px 18px; }
+      .nav-links { display: none; }
+      .hero { flex-direction: column; padding: 36px 18px; }
+      .hero-img { width: 100%; }
+      .section, .gallery-section, .review-section, .cta-section { padding: 36px 18px; }
+      .services-grid, .gallery-grid, .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .trust-bar { flex-wrap: wrap; }
+      .trust-item { width: 50%; border-right: none; border-bottom: 0.5px solid var(--border); }
+      footer { padding: 20px 18px; flex-direction: column; align-items: flex-start; }
+      .cta-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon"><i class="ti ti-trees" aria-hidden="true"></i></div>
+    <span class="nav-logo-name">Wildwood Fencing</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="btn-nav" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a free quote</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Serving the greater area since 2008</div>
+    <h1>Fences built with care,<br>by your neighbors</h1>
+    <p class="hero-sub">Quality wood, vinyl, and iron fencing — installed right the first time. Family owned and locally trusted.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a free quote</button>
+      <button class="btn-outline" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">View our work</button>
+    </div>
+  </div>
+  <div class="hero-img">
+    <i class="ti ti-fence" aria-hidden="true"></i>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <i class="ti ti-shield-check" aria-hidden="true"></i>
+    <div><div class="trust-label">Licensed & insured</div><div class="trust-sub">Fully covered, always</div></div>
+  </div>
+  <div class="trust-item">
+    <i class="ti ti-clock" aria-hidden="true"></i>
+    <div><div class="trust-label">15+ years experience</div><div class="trust-sub">Local & trusted</div></div>
+  </div>
+  <div class="trust-item">
+    <i class="ti ti-star" aria-hidden="true"></i>
+    <div><div class="trust-label">5-star rated</div><div class="trust-sub">200+ happy customers</div></div>
+  </div>
+  <div class="trust-item">
+    <i class="ti ti-tool" aria-hidden="true"></i>
+    <div><div class="trust-label">Free estimates</div><div class="trust-sub">No obligation</div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-label">What we do</div>
+  <div class="section-title">Our fencing services</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-trees" aria-hidden="true"></i></div>
+      <div class="service-name">Wood fencing</div>
+      <div class="service-desc">Classic cedar and pine fences built to last, stained or painted to your taste.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-layout-columns" aria-hidden="true"></i></div>
+      <div class="service-name">Vinyl fencing</div>
+      <div class="service-desc">Low-maintenance, weather-resistant panels in a variety of styles and colors.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-gate" aria-hidden="true"></i></div>
+      <div class="service-name">Iron & gates</div>
+      <div class="service-desc">Ornamental iron fencing and custom driveway gates for curb appeal and security.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-topology-ring" aria-hidden="true"></i></div>
+      <div class="service-name">Chain link</div>
+      <div class="service-desc">Durable and affordable chain link for yards, fields, and commercial properties.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-refresh" aria-hidden="true"></i></div>
+      <div class="service-name">Repairs & staining</div>
+      <div class="service-desc">Extend the life of your existing fence with expert repairs and fresh staining.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-dog" aria-hidden="true"></i></div>
+      <div class="service-name">Dog runs</div>
+      <div class="service-desc">Custom enclosed runs and yard fencing to keep your pets safe and happy.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="section-label">Our work</div>
+  <div class="section-title">Recent projects</div>
+  <div class="gallery-grid">
+    <div class="gallery-tile tall"><i class="ti ti-photo" aria-hidden="true"></i></div>
+    <div class="gallery-tile"><i class="ti ti-photo" aria-hidden="true"></i></div>
+    <div class="gallery-tile tall"><i class="ti ti-photo" aria-hidden="true"></i></div>
+    <div class="gallery-tile"><i class="ti ti-photo" aria-hidden="true"></i></div>
+    <div class="gallery-tile tall"><i class="ti ti-photo" aria-hidden="true"></i></div>
+    <div class="gallery-tile"><i class="ti ti-photo" aria-hidden="true"></i></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="review-section" id="reviews">
+  <div class="section-label">Happy customers</div>
+  <div class="section-title">What people are saying</div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Wildwood put in a cedar fence around our whole backyard. The crew was on time, friendly, and the fence looks amazing. We've gotten so many compliments from neighbors!"</p>
+      <div class="reviewer">— Sarah T., Surprise AZ</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Super easy to work with. Got a quote same day, they started within a week, and finished ahead of schedule. Couldn't be happier with our new vinyl fence."</p>
+      <div class="reviewer">— Mike D., Peoria AZ</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contact">
+  <h2>Ready for a new fence?</h2>
+  <p class="cta-sub">Get a free, no-pressure estimate from our team — usually within 24 hours.</p>
+  <div class="cta-form">
+    <input type="text" placeholder="Your phone or email" aria-label="Your phone or email" />
+    <button class="btn-primary">Request a quote</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <i class="ti ti-trees" aria-hidden="true"></i>
+    Wildwood Fencing
+  </div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Wildwood Fencing</div>
+</footer>
+
+</body>
+</html>
